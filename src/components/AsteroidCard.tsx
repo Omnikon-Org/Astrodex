@@ -4,6 +4,18 @@ import { useAppState } from "@/lib/store"
 import { ClaimButton } from "./ClaimButton"
 import { Tooltip } from "./Tooltip"
 
+function telemetry(value: number | string, decimals = 0, unit = "") {
+  const numeric = typeof value === "string" ? Number.parseFloat(value) : value
+  if (!Number.isFinite(numeric)) {
+    return (
+      <span className="inline-block h-3 w-16 rounded bg-white/15 motion-safe:animate-pulse">
+        <span className="sr-only">Loading telemetry</span>
+      </span>
+    )
+  }
+  return typeof value === "string" ? value : value.toFixed(decimals) + unit
+}
+
 export function AsteroidCard() {
   const {
     selectedAsteroid,
@@ -181,25 +193,25 @@ export function AsteroidCard() {
             <Tooltip content="Average distance from the central body (AU)">
               <span className="kv-label cursor-help border-b border-dotted border-gray-500">Semi-Major Axis</span>
             </Tooltip>
-            <span className="kv-value">{(selectedAsteroid.orbitRadius * 0.15).toFixed(3)} AU</span>
+            <span className="kv-value">{telemetry(selectedAsteroid.orbitRadius * 0.15, 3, " AU")}</span>
           </div>
           <div className="kv-row">
             <span className="kv-label">Mean Orbit Radius</span>
-            <span className="kv-value">{selectedAsteroid.orbitRadius.toFixed(2)} R⊕</span>
+            <span className="kv-value">{telemetry(selectedAsteroid.orbitRadius, 2, " R\u2295")}</span>
           </div>
           <div className="kv-row">
             <span className="kv-label">Inclination Angle</span>
             <span className="kv-value">
-              {(selectedAsteroid.inclination * (180 / Math.PI)).toFixed(1)}°
+              {telemetry(selectedAsteroid.inclination * (180 / Math.PI), 1, "\u00b0")}
             </span>
           </div>
           <div className="kv-row">
             <span className="kv-label">Object Velocity</span>
-            <span className="kv-value">{selectedAsteroid.velocity}</span>
+            <span className="kv-value">{telemetry(selectedAsteroid.velocity)}</span>
           </div>
           <div className="kv-row">
             <span className="kv-label">Est. Diameter</span>
-            <span className="kv-value">{(selectedAsteroid.scale * 120).toFixed(1)} km</span>
+            <span className="kv-value">{telemetry(selectedAsteroid.scale * 120, 1, " km")}</span>
           </div>
           <div className="kv-row">
             <span className="kv-label">Relative Dist.</span>
