@@ -68,20 +68,25 @@ export function RightSidebar() {
   const R_EARTH_KM = 6378
   const displaySpeedKmS = visVivaKmPerSec(R_EARTH_KM + satAltitude, R_EARTH_KM + satAltitude)
 
+  const readInclination = () => {
+    const degrees = Number(inclination)
+    if (!inclination || !Number.isFinite(degrees)) return satInclination
+    return Math.min(180, Math.max(0, degrees))
+  }
+
   const handleApplySatellite = () => {
     const altVal = parseFloat(altitude) || 400
-    const incVal = parseFloat(inclination) || 0
     const raanVal = parseFloat(raan) || 0
     const eVal = parseFloat(eccentricity) || 0
     const clampedAltitude = Math.min(LEO_LIMITS.CEILING, Math.max(LEO_LIMITS.FLOOR, altVal))
-    const normalizedInclination = ((incVal % 360) + 360) % 360
+    const validInclination = readInclination()
     const normalizedRaan = ((raanVal % 360) + 360) % 360
     const clampedEccentricity = Math.max(0, Math.min(0.9, eVal))
 
-    updateSatelliteParams(altVal, incVal, raanVal)
+    updateSatelliteParams(altVal, validInclination, raanVal)
     updateSatelliteEccentricity(eVal)
     setAltitude(String(clampedAltitude))
-    setInclination(String(normalizedInclination))
+    setInclination(String(validInclination))
     setRaan(String(normalizedRaan))
     setEccentricity(clampedEccentricity.toFixed(4))
 
@@ -225,7 +230,17 @@ export function RightSidebar() {
                   <label style={{ fontSize: 10, color: "var(--text-muted)", letterSpacing: "0.04em", display: "block", marginBottom: 4 }}>
                     Inclination (°)
                   </label>
-                  <input className="mc-input" type="text" value={inclination} onChange={(e) => setInclination(e.target.value)} />
+                  <input
+                    className="mc-input"
+                    type="text"
+                    inputMode="decimal"
+                    value={inclination}
+                    onChange={(e) => {
+                      // Keep partial decimals editable until blur or Apply.
+                      if (/^-?\d*\.?\d*$/.test(e.target.value)) setInclination(e.target.value)
+                    }}
+                    onBlur={() => setInclination(String(readInclination()))}
+                  />
                 </div>
                 <div>
                   <label style={{ fontSize: 10, color: "var(--text-muted)", letterSpacing: "0.04em", display: "block", marginBottom: 4 }}>
