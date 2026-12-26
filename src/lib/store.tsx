@@ -348,9 +348,9 @@ export function AppProvider({
   }, [])
 
   const decayAltitude = useCallback((amount: number) => {
-    if (amount <= 0) return
+    if (!simulationRunning || amount <= 0) return
     setSatAltitude((prevAlt) => Math.max(LEO_FLOOR_KM, prevAlt - amount))
-  }, [])
+  }, [simulationRunning])
 
   const boostBurn = useCallback((deltaKm: number) => {
     if (deltaKm <= 0) return
