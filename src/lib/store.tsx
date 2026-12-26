@@ -339,7 +339,7 @@ export function AppProvider({
 
   const updateSatelliteParams = useCallback((alt: number, inc: number, raan: number) => {
     setSatAltitude(Math.min(LEO_CEILING_KM, Math.max(LEO_FLOOR_KM, alt)))
-    setSatInclination(((inc % 360) + 360) % 360)
+    if (Number.isFinite(inc)) setSatInclination(Math.max(0, Math.min(180, inc)))
     setSatRaan(((raan % 360) + 360) % 360)
   }, [])
 
