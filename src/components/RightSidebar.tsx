@@ -122,7 +122,7 @@ export function RightSidebar() {
         </Tooltip>
       )}
 
-      <aside className={`sidebar-right glass-panel ${rightSidebarOpen ? "" : "collapsed"}`}>
+      <section role="region" aria-labelledby="right-sidebar-title" className={`sidebar-right glass-panel ${rightSidebarOpen ? "" : "collapsed"}`}>
         <div style={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
           {/* Header */}
           <div
@@ -141,7 +141,7 @@ export function RightSidebar() {
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-primary)" }}>
+              <span id="right-sidebar-title" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-primary)" }}>
                 Satellite Systems
               </span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -359,7 +359,7 @@ export function RightSidebar() {
             </div>
           </div>
         </div>
-      </aside>
+      </section>
     </>
   )
 }

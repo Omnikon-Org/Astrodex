@@ -60,7 +60,7 @@ export function LeftSidebar() {
         </Tooltip>
       )}
 
-      <aside className={`sidebar-left glass-panel ${leftSidebarOpen ? "" : "collapsed"}`}>
+      <section role="region" aria-labelledby="left-sidebar-title" className={`sidebar-left glass-panel ${leftSidebarOpen ? "" : "collapsed"}`}>
         <div
           style={{
             height: "100%",
@@ -85,7 +85,7 @@ export function LeftSidebar() {
                 <circle cx="12" cy="12" r="3" />
                 <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
               </svg>
-              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-primary)" }}>
+              <span id="left-sidebar-title" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-primary)" }}>
                 Object Catalog
               </span>
             </div>
@@ -277,7 +277,7 @@ export function LeftSidebar() {
             </div>
           </div>
         </div>
-      </aside>
+      </section>
     </>
   )
 }
